@@ -1,0 +1,12 @@
+{
+  "name": "@pixi/my-system",
+  "private": true,
+  "description": "Renderer system extension example",
+  "extensionConfig": {
+    "docsGenerator": "typedoc",
+    "docsGoogleAnalytics": "G-TEST",
+    "docsIndex": "../README.md",
+    "source": "../src/index.ts",
+    "tsconfig": "../tsconfig.json"
+  }
+}
