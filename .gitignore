@@ -6,4 +6,5 @@ test/node_modules
 test/lib
 test/example*
 test/docs
+test/typedoc/docs
 pixi-extension-scripts-1.0.0.tgz

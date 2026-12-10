@@ -9,7 +9,7 @@ Contains all the tools common for building extensions for PixiJS. While this too
 * [Consistent linting style](https://github.com/pixijs/eslint-config/) with [ESLint](https://eslint.org/)
 * Builds using [Rollup](https://rollupjs.org/guide/en/) and [ESBuild](https://esbuild.github.io/)
 * Testing using [Vitest](https://vitest.dev/) in a real browser (with [Playwright](https://playwright.dev/))
-* Documentation building with [webdoc](https://github.com/webdoc-labs/webdoc)
+* Documentation building with [webdoc](https://github.com/webdoc-labs/webdoc) or [TypeDoc](https://typedoc.org/)
 * Deployment using [gh-pages](https://github.com/tschaub/gh-pages) on GitHub
 * Tidy package.json with [clean-package](https://www.npmjs.com/package/clean-package) while publishing.
 * Publishing release workflow
@@ -62,7 +62,7 @@ A **tsconfig.json** is also required:
 | `bundle` | Build `dist` and `lib` targets in release mode as well as the types. |
 | `clean` | Removes the `dist` and `lib` folders |
 | `deploy` | Alias for `build,docs,upload` |
-| `docs` | Build the `src` folder into `docs` folder using webdoc |
+| `docs` | Build the `src` folder into `docs` folder using webdoc or TypeDoc (see the `docsGenerator` option) |
 | `git-push` | Does `git push` and `git push --tags` |
 | `lint` | Using ESLint to lint the `src` and `examples` folders. This supports additional CLI arguments to pass to ESLint, for instance `xs lint --fix` |
 | `pack` | Like `npm pack` but will use [clean-package](https://www.npmjs.com/package/clean-package) |
@@ -112,15 +112,16 @@ Configuration can be provided using the `extensionConfig` field in **package.jso
 * **`deployFiles`** _string_ - Glob pattern for files to deploy (default: `{dist,examples,docs}/**`).
 * **`deployBranch`** _string_ - Branch where to do the deployment (default: `gh-pages`).
 * **`deployRoot`** _string_ - Root folder to do deploy, used in combo with `deployFiles` (default: `.`).
-* **`docsCopyright`** _string_ - Copyright in the docs (defaults: package.json's `author`)
-* **`docsDescription`** _string_ - HTML meta description in docs (defaults: package.json's `description`)
+* **`docsCopyright`** _string_ - Copyright in the docs, can contain HTML (defaults: package.json's `author`)
+* **`docsDescription`** _string_ - HTML meta description in docs, or with TypeDoc the description in **llms.txt** (defaults: package.json's `description`)
 * **`docsDestination`** _string_ - Relative path to the output documentation folder (default: `docs`)
-* **`docsGoogleAnalytics`** _string_ - Optional `UA-*` identifier for reporting to Google Analytics. Google no longer accepts these, and the newer `G-*` identifiers aren't supported.
+* **`docsGenerator`** _string_ - Tool to build the docs with, either `typedoc` or `webdoc`, which is deprecated and will be removed in v6.0.0 (default: `webdoc`)
+* **`docsGoogleAnalytics`** _string_ - Optional identifier for reporting to Google Analytics. TypeDoc supports `G-*` identifiers. webdoc only supports `UA-*`, which Google no longer accepts.
 * **`docsIndex`** _string_ - Relative path to markdown file to use as the index page for documentation (default: `README.md`)
-* **`docsKeywords`** _string_ - HTML meta keywords in docs (defaults: package.json's `keywords`)
+* **`docsKeywords`** _string_ - HTML meta keywords in docs, webdoc only (defaults: package.json's `keywords`)
 * **`docsName`** _string_ - Application name in docs  (defaults: package.json's `name`)
 * **`docsRepository`** _string_ - URL for repository (defaults: package.json's `repository.url`)
-* **`docsTitle`** _string_ - HTML base title in docs (defaults: package.json's `name`)
+* **`docsTitle`** _string_ - HTML base title in docs, webdoc only (defaults: package.json's `name`)
 * **`environments`** _string[]_ - What to build: `node` for the `lib` folder, `browser` for the `bundle` file. The `bundleModule` file is always built. (default: `['node', 'browser']`)
 * **`globals`** _object_ - [Output globals](https://rollupjs.org/guide/en/#outputglobals) as defined by Rollup. This is used for creating the browser bundle. Defaults are provided for the core packages of PixiJS (e.g., `@pixi/core`, `@pixi/sprite`, etc).
 * **`lint`** _string[]_ - List of folders or files to lint. (default: `['src', 'examples']`)
@@ -168,6 +169,33 @@ export default [
     },
 ];
 ```
+
+## Documentation
+
+> [!WARNING]
+> webdoc is deprecated since v5.1.0, and will be removed in v6.0.0. Please use TypeDoc instead.
+
+`xs docs` uses webdoc by default. To use [TypeDoc](https://typedoc.org/) with the theme of the [PixiJS docs](https://pixijs.download/release/docs/index.html) instead, set the `docsGenerator` option:
+
+```json
+{
+  "extensionConfig": {
+    "docsGenerator": "typedoc"
+  }
+}
+```
+
+For AI agents, this also adds a Markdown version of every page (e.g., `MyFilter.html.md`) and an [llms.txt](https://llmstxt.org/) which lists them all.
+
+### Migrating from webdoc
+
+Pages keep the URL they had with webdoc, apart from a few exceptions. The links to a method or property are now lowercase (e.g., `MyFilter.html#blurx`). TypeDoc reads the types and the structure from the code, so the comments need some changes:
+
+* Remove `@memberof`, `@method`, `@instance` and `@static`.
+* Replace `@namespace` with `@module`, in the first comment of the file.
+* Remove `@ignore` from the implementation of an overloaded method. TypeDoc would leave out all of its overloads.
+* Put `@readonly` before `@default`, or it's shown as part of the default value.
+* Only exported types have a page.
 
 ## Testing
 

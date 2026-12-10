@@ -19,7 +19,8 @@
     "docs": "xs docs",
     "lint": "xs lint",
     "serve": "xs serve",
-    "test": "xs build,docs,test",
+    "test": "xs build,docs,test && npm run test:typedoc",
+    "test:typedoc": "cd typedoc && xs docs && node check.mjs",
     "types": "xs types",
     "unit-test": "xs test",
     "watch": "xs watch"
