@@ -115,7 +115,7 @@ Configuration can be provided using the `extensionConfig` field in **package.jso
 * **`docsCopyright`** _string_ - Copyright in the docs, can contain HTML (defaults: package.json's `author`)
 * **`docsDescription`** _string_ - HTML meta description in docs, or with TypeDoc the description in **llms.txt** (defaults: package.json's `description`)
 * **`docsDestination`** _string_ - Relative path to the output documentation folder (default: `docs`)
-* **`docsGenerator`** _string_ - Tool to build the docs with, either `typedoc` or `webdoc`, which will be removed in a future major version (default: `webdoc`)
+* **`docsGenerator`** _string_ - Tool to build the docs with, either `typedoc` or `webdoc`, which is deprecated and will be removed in v6.0.0 (default: `webdoc`)
 * **`docsGoogleAnalytics`** _string_ - Optional identifier for reporting to Google Analytics. TypeDoc supports `G-*` identifiers. webdoc only supports `UA-*`, which Google no longer accepts.
 * **`docsIndex`** _string_ - Relative path to markdown file to use as the index page for documentation (default: `README.md`)
 * **`docsKeywords`** _string_ - HTML meta keywords in docs, webdoc only (defaults: package.json's `keywords`)
@@ -172,8 +172,8 @@ export default [
 
 ## Documentation
 
-> [!NOTE]
-> webdoc will be removed in a future major version, so use TypeDoc for new projects.
+> [!WARNING]
+> webdoc is deprecated since v5.1.0, and will be removed in v6.0.0. Please use TypeDoc instead.
 
 `xs docs` uses webdoc by default. To use [TypeDoc](https://typedoc.org/) with the theme of the [PixiJS docs](https://pixijs.download/release/docs/index.html) instead, set the `docsGenerator` option:
 
